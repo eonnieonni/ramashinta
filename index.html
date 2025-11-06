@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Undangan Rama & Shinta</title>
+    <style>
+        /* CSS untuk Tombol Pembuka dan Konten */
+        #opening-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f7f7f7; /* Warna latar belakang pembuka */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 1000; /* Pastikan tombol di atas semua elemen */
+            transition: opacity 1s;
+        }
+
+        #undangan-content {
+            display: none; /* Sembunyikan konten undangan pada awalnya */
+        }
+
+        .btn-buka {
+            padding: 12px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            background-color: #5cb85c; /* Warna tombol */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body style="margin: 0;">
+
+    <div id="opening-screen">
+        <h2>Kepada Yth.</h2>
+        <p>Bapak/Ibu/Saudara/i</p>
+        <h1>Rama & Shinta are getting married!</h1>
+        <button class="btn-buka" onclick="openInvitation()">Buka Undangan</button>
+    </div>
+
+    <div id="undangan-content">
+
+        <div style="position: relative; width: 100%; height: 0; padding-top: 515.3001%;
+             box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); overflow: hidden;
+             border-radius: 8px; will-change: transform;">
+            <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+                src="https://www.canva.com/design/DAG355-JNVQ/HnvfSVYwgePoCQYAgehBhQ/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+            </iframe>
+        </div>
+        </div>
+
+    <div style="visibility: hidden; position: absolute; top: -9999px;">
+        <iframe id="soundcloud-player" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1715428987&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false">
+        </iframe>
+    </div>
+    <script>
+        function openInvitation() {
+            // 1. Dapatkan elemen layar pembuka dan konten
+            var openingScreen = document.getElementById('opening-screen');
+            var content = document.getElementById('undangan-content');
+            var soundcloud = document.getElementById('soundcloud-player');
+
+            // 2. Sembunyikan layar pembuka dengan efek pudar
+            openingScreen.style.opacity = 0;
+
+            // 3. Tampilkan konten undangan setelah layar pudar (1 detik)
+            setTimeout(function() {
+                openingScreen.style.display = 'none';
+                content.style.display = 'block';
+
+                // 4. Panggil fungsi untuk memulai pemutaran lagu SoundCloud
+                playMusic();
+
+            }, 1000); // Penundaan 1 detik sesuai durasi transisi CSS
+        }
+
+        // Fungsi khusus untuk memulai pemutaran SoundCloud
+        function playMusic() {
+            // Gunakan metode postMessage untuk mengirim perintah 'play' ke iframe SoundCloud
+            if (window.hasOwnProperty('soundcloud') && soundcloud) {
+                soundcloud.contentWindow.postMessage('{"method":"play"}', '*');
+            } else {
+                // Alternatif fallback: Muat ulang iframe dengan autoplay=true 
+                // (Ini lebih berisiko, tapi bisa dicoba jika postMessage gagal)
+                var src = soundcloud.src;
+                if (!src.includes("auto_play=true")) {
+                   soundcloud.src = src.replace("auto_play=false", "auto_play=true");
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
